@@ -8,29 +8,9 @@ const missing='Nicht verfügbar'
 const numberFormat=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1})
 const deltaFormat=new Intl.NumberFormat('de-DE',{maximumFractionDigits:1,signDisplay:'exceptZero'})
 const timeFormat=new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'medium',timeZone:'UTC'})
-const snapshots={live:[],demo:[]}
-const sampleSnapshots=[
-  {
-    source:'demo',measured_at:'2026-01-15T10:00:00Z',cpu_percent:32,logical_cpu:12,
-    ram_total_mib:32768,ram_available_mib:13568,disk_free_mib:145408,disk_total_mib:476160,
-    nvidia:[{name:'Fiktives NVIDIA-Demogerät',driver:'Fiktiver Treiber',utilization_percent:26,
-      memory_used_mib:2100,memory_total_mib:8192,temperature_c:57}],
-    cuda_driver_api_version:'12.4',nvcc_on_local_path:false,
-    findings:['Fiktive Ausgangsstichprobe. Keine Werte wurden auf deinem Rechner erfasst.'],
-  },
-  {
-    source:'demo',measured_at:'2026-01-15T10:03:00Z',cpu_percent:19.5,logical_cpu:12,
-    ram_total_mib:32768,ram_available_mib:15104,disk_free_mib:145395,disk_total_mib:476160,
-    nvidia:[{name:'Fiktives NVIDIA-Demogerät',driver:'Fiktiver Treiber',utilization_percent:31,
-      memory_used_mib:2380,memory_total_mib:8192,temperature_c:59}],
-    cuda_driver_api_version:'12.4',nvcc_on_local_path:false,
-    findings:['Fiktive zweite Stichprobe für den Vergleich. Die Werte zeigen nur ein mögliches Messbild.'],
-  },
-]
+const snapshots=[]
 let checking=false
 let measuring=false
-let activeSource=null
-let demoIndex=0
 
 function cleanText(value,max=160) {
   return typeof value==='string' && value.trim() ? value.trim().slice(0,max) : null
@@ -59,8 +39,8 @@ function capacity(value) {
   return value>=1024 ? unit(value/1024,'GiB') : unit(value,'MiB')
 }
 
-function cleanSnapshot(raw,source) {
-  if (!raw || typeof raw!=='object' || raw.source!==source) throw new Error('Messquelle nicht bestätigt.')
+function cleanSnapshot(raw) {
+  if (!raw || typeof raw!=='object' || raw.source!=='live') throw new Error('Messquelle nicht bestätigt.')
   const nvidia=Array.isArray(raw.nvidia) ? raw.nvidia.slice(0,8).filter(gpu=>gpu && typeof gpu==='object')
     .map(gpu=>({
       name:cleanText(gpu.name),
@@ -70,8 +50,13 @@ function cleanSnapshot(raw,source) {
       memoryTotal:cleanNumber(gpu.memory_total_mib),
       temperature:cleanNumber(gpu.temperature_c,-100,250),
     })) : null
+  const processes=Array.isArray(raw.process_memory) ? raw.process_memory.slice(0,8)
+    .filter(row=>row && typeof row==='object')
+    .map(row=>({name:cleanText(row.name),bytes:Number.isSafeInteger(row.working_set_bytes)
+      ? cleanNumber(row.working_set_bytes,1) : null}))
+    .filter(row=>row.name!==null && row.bytes!==null) : null
   return {
-    source,
+    processes,
     time:dateOf(raw.measured_at),
     cpu:cleanNumber(raw.cpu_percent,0,100),
     cores:Number.isInteger(raw.logical_cpu) ? cleanNumber(raw.logical_cpu,1) : null,
@@ -153,8 +138,20 @@ async function checkHealth() {
   }
 }
 
-function sourceLabel(source) {
-  return source==='live' ? 'Live-Messung' : 'Fiktive Demo'
+function showProcessMemory(processes) {
+  const list=el('pp-process-list')
+  list.replaceChildren()
+  text('pp-process-state',processes===null ? 'Die Prozessabfrage ist nicht verfügbar.'
+    : !processes.length ? 'Für diese Stichprobe sind keine verwendbaren Prozesswerte vorhanden.' : '')
+  for (const process of processes ?? []) {
+    const row=document.createElement('div')
+    const name=document.createElement('dt')
+    const amount=document.createElement('dd')
+    name.textContent=process.name
+    amount.textContent=capacity(process.bytes / (1024*1024))
+    row.append(name,amount)
+    list.append(row)
+  }
 }
 
 function showGPU(gpus) {
@@ -197,20 +194,16 @@ function clearComparison() {
 
 function updateActions() {
   el('pp-measure-live').disabled=measuring
-  el('pp-demo-load').disabled=measuring
-  el('pp-demo-load').textContent=activeSource==='demo' ? 'Nächste fiktive Demo laden' : 'Fiktive Demo öffnen'
-  el('pp-compare').disabled=measuring || activeSource===null || snapshots[activeSource].length<2
+  el('pp-compare').disabled=measuring || snapshots.length<2
 }
 
 function publish(snapshot) {
-  const source=snapshot.source
-  snapshots[source].push(snapshot)
-  if (snapshots[source].length>2) snapshots[source].shift()
-  activeSource=source
+  snapshots.push(snapshot)
+  if (snapshots.length>2) snapshots.shift()
   clearComparison()
   el('pp-result').hidden=false
-  el('pp-result-source').dataset.source=source
-  text('pp-result-source',sourceLabel(source))
+  el('pp-result-source').dataset.source='live'
+  text('pp-result-source','Live-Messung')
   const time=el('pp-snapshot-time')
   time.textContent=timeLabel(snapshot.time)
   if (snapshot.time===null) time.removeAttribute('datetime')
@@ -224,6 +217,7 @@ function publish(snapshot) {
   text('pp-cuda-driver',snapshot.cuda ?? missing)
   text('pp-nvcc',snapshot.nvcc===null ? missing : snapshot.nvcc ? 'Gefunden' : 'Nicht gefunden')
   showGPU(snapshot.nvidia)
+  showProcessMemory(snapshot.processes)
   const findings=el('pp-findings')
   findings.replaceChildren()
   for (const message of snapshot.findings.length ? snapshot.findings : ['Keine zusätzlichen Hinweise gemeldet.']) {
@@ -246,32 +240,22 @@ async function measureLive() {
   measurementStatus('Die lokale Messung läuft …','loading')
   try {
     const result=await localJson('/api/diagnostics',{measure:true,deadline:10000,limit:48000})
-    const snapshot=cleanSnapshot(result,'live')
+    const snapshot=cleanSnapshot(result)
     if (snapshot.time===null) throw new Error('Messzeitpunkt fehlt.')
-    if (snapshots.live.some(previous=>previous.time===snapshot.time)) {
+    if (snapshots.some(previous=>previous.time===snapshot.time)) {
       measurementStatus('Dieselbe Stichprobe wurde erneut geliefert. Warte kurz, bevor du neu misst.','ready')
       return
     }
     publish(snapshot)
-    measurementStatus(snapshots.live.length===2 ? 'Live-Messung geladen. Zwei Live-Stichproben lassen sich jetzt vergleichen.'
+    measurementStatus(snapshots.length===2 ? 'Live-Messung geladen. Zwei Live-Stichproben lassen sich jetzt vergleichen.'
       : 'Live-Messung geladen. Starte eine weitere Live-Messung, um Werte zu vergleichen.','ready')
   } catch {
-    measurementStatus(activeSource===null ? 'Keine gültige Live-Messung erhalten. Prüfe den lokalen Laufzeitstatus und versuche es erneut.'
+    measurementStatus(!snapshots.length ? 'Keine gültige Live-Messung erhalten. Prüfe den lokalen Laufzeitstatus und versuche es erneut.'
       : 'Die Live-Messung war nicht verfügbar. Die bisherige Ansicht bleibt unverändert.','error')
   } finally {
     measuring=false
     updateActions()
   }
-}
-
-function loadDemo() {
-  if (measuring) return
-  const next=sampleSnapshots[demoIndex]
-  demoIndex=(demoIndex+1)%sampleSnapshots.length
-  publish(cleanSnapshot(next,'demo'))
-  measurementStatus(snapshots.demo.length===2
-    ? 'Fiktive Demo geladen. Zwei Demo-Stichproben lassen sich jetzt vergleichen.'
-    : 'Fiktive Demo geladen. Lade das zweite Beispiel, um sie zu vergleichen.','ready')
 }
 
 function delta(before,after,suffix) {
@@ -281,16 +265,16 @@ function delta(before,after,suffix) {
 }
 
 function toggleComparison() {
-  if (measuring || activeSource===null || snapshots[activeSource].length!==2) return
+  if (measuring || snapshots.length!==2) return
   const panel=el('pp-comparison')
   if (!panel.hidden) {
     clearComparison()
     return
   }
-  const [first,second]=snapshots[activeSource]
+  const [first,second]=snapshots
   const reversed=first.time!==null && second.time!==null && Date.parse(first.time)>Date.parse(second.time)
   const [before,after]=reversed ? [second,first] : [first,second]
-  text('pp-comparison-meta',sourceLabel(activeSource)+' · Älter: '+timeLabel(before.time)+' · Neuer: '+timeLabel(after.time))
+  text('pp-comparison-meta','Live-Messung · Älter: '+timeLabel(before.time)+' · Neuer: '+timeLabel(after.time))
   text('pp-delta-cpu',delta(before.cpu,after.cpu,'Prozentpunkte'))
   text('pp-delta-ram',before.ramTotal!==null && before.ramTotal===after.ramTotal
     ? delta(before.ramAvailable,after.ramAvailable,'MiB') : 'Nicht vergleichbar')
@@ -302,7 +286,7 @@ function toggleComparison() {
 
 el('pp-health-refresh').addEventListener('click',checkHealth)
 el('pp-measure-live').addEventListener('click',measureLive)
-el('pp-demo-load').addEventListener('click',loadDemo)
 el('pp-compare').addEventListener('click',toggleComparison)
 updateActions()
 checkHealth()
+measureLive()

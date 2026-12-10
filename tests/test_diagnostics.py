@@ -26,6 +26,7 @@ _SAMPLE = {
     "nvidia": [],
     "cuda_driver_api_version": None,
     "nvcc_on_local_path": False,
+    "process_memory": [{"name": "Testprogramm", "working_set_bytes": 1048576}],
     "findings": ["Synthetische Messung"],
 }
 

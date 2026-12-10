@@ -1,3 +1,9 @@
+# PerformancePilot AI v0.2.0 · Windows-Vorschau
+
+- Beim Öffnen werden einmalig echte Systemwerte gemessen. Keine fiktiven Demo-Werte im Dashboard.
+- Bis zu acht sichtbare Prozesse werden nach tatsächlichem RAM-Arbeitssatz angezeigt. Unverfügbare Messquellen werden als solche angezeigt.
+- Weiterhin keine Änderungen an System, Prozessen, Treibern oder Einstellungen.
+
 # PerformancePilot AI v0.1.1
 
 - Schnell wiederholte Live-Abfragen zählen nicht doppelt als zwei Messungen.

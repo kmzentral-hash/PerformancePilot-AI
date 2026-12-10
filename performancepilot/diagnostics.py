@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 
+from .process_memory import collect_process_memory
 from .system_baseline import _known_tools, _windows_counters
 
 MIB = 1024**2
@@ -117,6 +118,7 @@ def collect_snapshot(project: Path) -> dict:
     except OSError:
         free, total = None, None
     gpu, compatibility = _nvidia_status()
+    processes = collect_process_memory()
     data = {
         "source": "live",
         "measured_at": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
@@ -124,6 +126,7 @@ def collect_snapshot(project: Path) -> dict:
         "ram_total_mib": ram_total, "ram_available_mib": ram_available,
         "disk_free_mib": free, "disk_total_mib": total,
         "nvidia": gpu, "cuda_driver_api_version": compatibility,
+        "process_memory": processes,
         "nvcc_on_local_path": _known_tools()["nvcc"],
     }
     return {**data, "findings": findings(data)}
