@@ -1,49 +1,37 @@
-# PerformancePilot-AI
+# PerformancePilot AI
 
-Intelligente Systemdiagnose und sichere Leistungsoptimierung.
+**Lokale Windows-Diagnose von STUDIO M360.** Sieh auf einen Blick, wie stark dein Rechner ausgelastet ist und welchen nächsten Schritt du selbst ausprobieren kannst. Das Tool verändert weder Windows-Einstellungen noch Programme.
 
-## STUDIO M360
+## In einer Minute starten
 
-Lokale Intelligenz. Individuelle Loesungen. Messbarer Mehrwert.
+1. ZIP vollständig in einen **lokalen** Ordner entpacken. Eine vorhandene Installation von **Python 3.12 oder neuer** muss über `python.exe` oder `py.exe` erreichbar sein. Die Vorschau braucht nur die Python-Standardbibliothek.
+2. **`start.bat`** doppelklicken. Nach erfolgreicher lokaler Startprüfung öffnet sich der Browser. Falls nicht, die im Fenster angezeigte Adresse öffnen. Standard ist `http://127.0.0.1:18430/`; bei einem belegten Port nimmt die App einen freien lokalen Ausweichport.
+3. **Live messen**, um aktuelle Werte zu sehen. Für eine Vorführung ohne echte Systemdaten stattdessen **Demo** wählen: Die Beispielwerte sind ausdrücklich fiktiv. Zwei Stichproben derselben Quelle lassen sich im selben Tab vergleichen.
+4. Zum Beenden im Starter-Fenster **Strg+C** drücken. Das Schließen des Browser-Tabs stoppt den lokalen Dienst nicht.
 
-## Entwicklungsstatus
+| Befehl | Wirkung |
+| --- | --- |
+| `start.bat --check-only` | Prüft Python und die mitgelieferten Oberflächendateien; startet keinen Dienst und schreibt kein Startprotokoll. |
+| `start.bat --no-browser` | Startet den lokalen Dienst, ohne den Browser zu öffnen. |
+| `start.bat --help` | Zeigt die Startoptionen, ohne Python zu starten. |
 
-In Planung und Entwicklung.
+Die Vorschau richtet sich an Windows 11. Sie benötigt keine Administratorrechte, kein Konto, kein Docker und kein KI-Modell. Der Starter installiert und aktualisiert nichts; fehlende Voraussetzungen werden gemeldet.
 
-## Projektziele
+## Was die Vorschau misst
 
-- Open Source
-- Local First und Offline First
-- Lokale KI mit Ollama
-- Native Windows-Unterstuetzung
-- Keine verpflichtende Docker-Installation
-- Intelligenter One-Click-Installer (start.bat)
-- Datenschutz und Security by Design
-- Moderne responsive Benutzeroberflaeche
-- Keine verpflichtenden Abonnements
-- Ressourcenschonende Architektur
+- **Prozessor:** kurze Stichprobe der gesamten CPU-Auslastung; zusätzlich die Zahl logischer Prozessoren. Eine Stichprobe ist kein Benchmark.
+- **Arbeitsspeicher:** Gesamtkapazität und verfügbarer Speicher.
+- **Projektlaufwerk:** freie und gesamte Kapazität des Laufwerks, auf dem die App liegt. Das misst keine Datenträgeraktivität.
+- **NVIDIA:** soweit ein vorhandenes `nvidia-smi` die Werte liefert, GPU-Auslastung, VRAM, Temperatur und Treiberversion pro erfasstem Gerät. Fehlende Werte bleiben als nicht verfügbar gekennzeichnet.
+- **CUDA:** Treiber-Kompatibilität aus `nvidia-smi` und getrennt davon, ob `nvcc` im lokalen Suchpfad erkannt wurde. Das Tool prüft weder eine vollständige Toolkit-Installation noch die CUDA-Nutzung durch eine konkrete App.
+- **Hinweise:** feste, nachvollziehbare Regeln für beobachtete Engpässe. Die Vorschau nutzt dafür kein Sprachmodell, keine Cloud und keine kostenpflichtige API.
 
-## Installation
+Die Vorschau liefert keine GPU-Telemetrie für AMD oder Intel, keine Prozess-Rangliste und kein automatisches Tuning. Sie beendet keine Prozesse und ändert weder Treiber noch Takt-, Spannungs- oder Sicherheitseinstellungen. Ein Unterschied zwischen zwei Stichproben allein belegt keine Leistungssteigerung.
 
-Eine Installationsanleitung folgt mit dem ersten getesteten Release.
+## Lokal und nachvollziehbar
 
-## Dokumentation
+Der Dienst lauscht nur auf `127.0.0.1`. Live-Messungen werden auf Anforderung durchgeführt, nicht als Dauerscan. Im lokalen App-Profil unter `%LOCALAPPDATA%\STUDIO-M360\PerformancePilot-AI\` liegen das Startprotokoll und das Kurzprofil der zuletzt erfolgreich gestarteten Version. Das Startprofil ist keine aktuelle Dashboard-Messung. Es werden keine Messwerte an einen externen Dienst übertragen.
 
-Geplant sind:
+Für Entwicklung und Abnahme: `python -B -m unittest discover -s tests -v` im Projektordner. Die Tests liegen im Quellcode, nicht im gebrauchsfertigen ZIP.
 
-- Architektur und Systemanforderungen
-- Schritt-fuer-Schritt-Anleitung
-- FAQ und Support
-- Sicherheitsrichtlinien
-- Automatisierte Tests
-- Performance-Benchmarks
-
-## Lizenz
-
-MIT License
-
-## Entwickler und Portfolio
-
-STUDIO M360
-
-https://studio-m360.de
+[Versionshinweise](RELEASE-NOTES.md) · [Roadmap](ROADMAP.md) · [MIT-Lizenz](LICENSE) · [STUDIO M360](https://studio-m360.de)

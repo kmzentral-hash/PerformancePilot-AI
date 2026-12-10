@@ -1,0 +1,13 @@
+# PerformancePilot AI v0.1.0 · Windows-Vorschau
+
+PerformancePilot AI zeigt lokale Windows-Messwerte im Browser und gibt anhand nachvollziehbarer Regeln Hinweise. Die App verändert keine Systemeinstellungen.
+
+- Start über `start.bat`; Python 3.12 oder neuer muss bereits installiert sein.
+- Live-Messungen für CPU, RAM und Kapazität des Projektlaufwerks.
+- Optionale NVIDIA-Daten für Auslastung, VRAM und Temperatur, soweit das System sie liefert. CUDA-Treiber-Kompatibilität und erkanntes `nvcc` werden getrennt angezeigt.
+- Fiktive Demo für Vorführungen ohne echte Systemwerte. Zwei Stichproben derselben Quelle lassen sich vergleichen.
+- Keine automatische Optimierung, keine nicht-NVIDIA-GPU-Messungen, keine Prozess-Rangliste, keine KI-Modelle und keine automatischen Installationen oder Updates.
+
+**ZIP prüfen:** `Get-FileHash -LiteralPath .\PerformancePilot-AI-v0.1.0-windows.zip -Algorithm SHA256` in PowerShell ausführen und den SHA-256-Wert mit der veröffentlichten Prüfsumme vergleichen. Die Prüfsumme erkennt eine Abweichung zur veröffentlichten Datei; sie ersetzt keine Signatur. Danach vollständig in einen lokalen Ordner entpacken und `start.bat` öffnen.
+
+Weitere Einzelheiten: [README](README.md) und [MIT-Lizenz](LICENSE).

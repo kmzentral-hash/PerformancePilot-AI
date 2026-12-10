@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PerformancePilot AI: Momentaufnahmen für CPU, RAM, Laufwerk und NVIDIA unter Windows. Lokal und ohne Systemänderungen.">
+  <title>PerformancePilot AI · Lokale Windows-Diagnose</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#pp-main">Zum Inhalt</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/" aria-label="PerformancePilot AI, Startseite">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4.2 12 2.5-6H21"></path></svg>
+        </span>
+        <span>PerformancePilot <b>AI</b><small>STUDIO M360</small></span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#pp-runtime">Laufzeitstatus</a>
+        <a href="#pp-diagnostics">Diagnose</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="pp-main" class="shell">
+    <section class="hero" aria-labelledby="pp-heading">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span> Lokal · Windows · Release-Vorschau</p>
+        <h1 id="pp-heading">Leistung verstehen. <em>Nichts blind ändern.</em></h1>
+        <p class="intro">Sieh auf einen Blick, was dein Rechner gerade meldet. Starte eine lokale Messung oder probiere das Dashboard mit fiktiven Daten aus.</p>
+        <p class="scope">Nur auf Knopfdruck <span aria-hidden="true">·</span> Keine Systemänderungen</p>
+      </div>
+      <section id="pp-runtime" class="runtime" aria-labelledby="pp-runtime-heading">
+        <p class="runtime-kicker">01 / Verbindung</p>
+        <h2 id="pp-runtime-heading">Laufzeitstatus</h2>
+        <p id="pp-health-status" data-state="idle">Noch nicht geprüft</p>
+        <dl class="health-meta">
+          <div><dt>App-Version</dt><dd id="pp-health-version">Unbekannt</dd></div>
+          <div><dt>Überprüfung</dt><dd>Lokale Statusabfrage</dd></div>
+        </dl>
+        <button id="pp-health-refresh" type="button" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5m5 0a8 8 0 1 0 .1 4"></path></svg>
+          Status erneut prüfen
+        </button>
+        <p id="pp-health-detail" role="status" aria-live="polite"></p>
+        <noscript><p class="noscript">Ohne JavaScript sind Status, Messung und Demo nicht verfügbar.</p></noscript>
+      </section>
+    </section>
+
+    <section id="pp-diagnostics" class="diagnostics" aria-labelledby="pp-diagnostics-heading">
+      <div class="section-head">
+        <p class="eyebrow">02 / Systemdiagnose</p>
+        <h2 id="pp-diagnostics-heading">Eine Momentaufnahme deines Systems</h2>
+        <p>CPU, Arbeitsspeicher, freier Speicherplatz sowie NVIDIA-Daten, sofern verfügbar. Die Messung läuft auf diesem Rechner. Die Demo enthält keine Daten von deinem PC.</p>
+      </div>
+      <div class="measure-actions">
+        <button id="pp-measure-live" class="action action-primary" type="button" aria-controls="pp-result" disabled>Live messen</button>
+        <button id="pp-demo-load" class="action action-secondary" type="button" aria-controls="pp-result" disabled>Fiktive Demo öffnen</button>
+        <button id="pp-compare" class="action action-secondary" type="button" aria-expanded="false" aria-controls="pp-comparison" disabled>Messungen vergleichen</button>
+      </div>
+      <p id="pp-measure-status" class="measure-status" role="status" aria-live="polite">Noch keine Messung geladen.</p>
+
+      <div id="pp-result" class="results" hidden>
+        <div class="snapshot-head">
+          <div>
+            <p class="eyebrow">Messwerte</p>
+            <h3 id="pp-result-source" class="source-tag"></h3>
+          </div>
+          <p>Messzeit: <time id="pp-snapshot-time"></time></p>
+        </div>
+        <div class="module-grid">
+          <article class="module" aria-labelledby="pp-cpu-heading">
+            <div class="module-top">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"></rect><rect x="9.5" y="9.5" width="5" height="5" rx=".7"></rect><path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"></path></svg></span>
+              <span class="metric-hint">CPU</span>
+            </div>
+            <h3 id="pp-cpu-heading">Prozessor</h3>
+            <dl class="metrics">
+              <div><dt>Auslastung</dt><dd id="pp-cpu-percent"></dd></div>
+              <div><dt>Logische Prozessoren</dt><dd id="pp-logical-cpu"></dd></div>
+            </dl>
+          </article>
+          <article class="module" aria-labelledby="pp-ram-heading">
+            <div class="module-top">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="9.4" rx="1.2"></rect><path d="M6.5 10v3.4m3.7-3.4v3.4m3.7-3.4v3.4m3.6-3.4v3.4M6.5 16.4V19m3.7-2.6V19m3.6-2.6V19"></path></svg></span>
+              <span class="metric-hint">RAM</span>
+            </div>
+            <h3 id="pp-ram-heading">Arbeitsspeicher</h3>
+            <dl class="metrics">
+              <div><dt>Verfügbar</dt><dd id="pp-ram-available"></dd></div>
+              <div><dt>Gesamt</dt><dd id="pp-ram-total"></dd></div>
+            </dl>
+          </article>
+          <article class="module" aria-labelledby="pp-disk-heading">
+            <div class="module-top">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"></rect><path d="M3 14h18m-14 2h2m2 0h2m2 0h2"></path></svg></span>
+              <span class="metric-hint">Kapazität</span>
+            </div>
+            <h3 id="pp-disk-heading">Gemeldetes Laufwerk</h3>
+            <dl class="metrics">
+              <div><dt>Frei</dt><dd id="pp-disk-free"></dd></div>
+              <div><dt>Gesamt</dt><dd id="pp-disk-total"></dd></div>
+            </dl>
+          </article>
+          <article class="module" aria-labelledby="pp-cuda-heading">
+            <div class="module-top">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="11" rx="1.1"></rect><circle cx="11" cy="11.5" r="3"></circle><path d="M3 4v15m4-2v2m3-2v2m6.8-9h1.3m-1.3 3h1.3M20 9h1.2"></path></svg></span>
+              <span class="metric-hint">NVIDIA</span>
+            </div>
+            <h3 id="pp-cuda-heading">CUDA-Hinweise</h3>
+            <dl class="metrics">
+              <div><dt>Treiber-API</dt><dd id="pp-cuda-driver"></dd></div>
+              <div><dt>nvcc auf lokalem PATH</dt><dd id="pp-nvcc"></dd></div>
+            </dl>
+            <p>Kein Nachweis einer Toolkit-Version oder der Nutzung durch eine App.</p>
+          </article>
+        </div>
+
+        <div class="detail-grid">
+          <section class="detail-panel" aria-labelledby="pp-gpu-heading">
+            <h3 id="pp-gpu-heading">Grafikmessung</h3>
+            <p>Nur gemeldete NVIDIA-GPUs. AMD und Intel werden hier nicht erfasst.</p>
+            <p id="pp-gpu-state" class="empty-note"></p>
+            <div id="pp-gpu-list" class="gpu-list"></div>
+          </section>
+          <section class="detail-panel" aria-labelledby="pp-findings-heading">
+            <h3 id="pp-findings-heading">Messhinweise</h3>
+            <p>Einordnung dieser Stichprobe, keine dauerhafte Diagnose.</p>
+            <ul id="pp-findings"></ul>
+          </section>
+        </div>
+      </div>
+
+      <section id="pp-comparison" class="comparison" aria-labelledby="pp-comparison-heading" hidden>
+        <p class="eyebrow">Vergleich gleicher Quellen</p>
+        <h3 id="pp-comparison-heading">Zwei Momentaufnahmen, ein Unterschied</h3>
+        <p id="pp-comparison-meta"></p>
+        <dl class="metrics">
+          <div><dt>CPU-Auslastung</dt><dd id="pp-delta-cpu"></dd></div>
+          <div><dt>Verfügbarer RAM</dt><dd id="pp-delta-ram"></dd></div>
+          <div><dt>Freier Laufwerksplatz</dt><dd id="pp-delta-disk"></dd></div>
+        </dl>
+        <p>Neuere minus ältere Stichprobe. Die Unterschiede belegen keine Verbesserung.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="shell footer"><span>PerformancePilot AI · STUDIO M360</span><span>Lokale Diagnose · Nur lesend</span></footer>
+</body>
+</html>
