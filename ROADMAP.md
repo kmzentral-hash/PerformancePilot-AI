@@ -1,4 +1,4 @@
-# PerformancePilot AI: Roadmap zur Portfolio-Demo
+# PerformancePilot AI: Roadmap zur Windows-Vorschau
 
 **Produktziel:** Verstehen, was einen Windows-Rechner gerade belastet. Im Produkt erscheinen nur gemessene Werte; synthetische Beispiele verbleiben in den Tests. Es gibt keine automatische Systemoptimierung und kein Versprechen einer Leistungssteigerung.
 

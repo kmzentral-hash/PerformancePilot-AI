@@ -3,6 +3,7 @@
 - Beim Öffnen werden einmalig echte Systemwerte gemessen. Keine fiktiven Demo-Werte im Dashboard.
 - Bis zu acht sichtbare Prozesse werden nach tatsächlichem RAM-Arbeitssatz angezeigt. Unverfügbare Messquellen werden als solche angezeigt.
 - Weiterhin keine Änderungen an System, Prozessen, Treibern oder Einstellungen.
+- Die Demo-Messquelle aus v0.1.0 wurde entfernt. Die aktuelle Oberfläche vergleicht ausschließlich Live-Stichproben.
 
 # PerformancePilot AI v0.1.1
 

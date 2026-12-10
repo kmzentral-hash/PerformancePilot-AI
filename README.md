@@ -27,6 +27,17 @@ Die Vorschau richtet sich an Windows 11. Sie benötigt keine Administratorrechte
 - **Prozesse:** bis zu acht von Windows gemeldete Prozesse nach ihrem RAM-Arbeitssatz, also den momentan im physischen Speicher liegenden Seiten. Gemeinsam genutzte Seiten können mehrfach enthalten sein. Namen und Werte erscheinen nur im lokalen Dashboard; es werden keine Pfade, Prozess-IDs oder Benutzerkonten in die Messung übernommen, angezeigt oder protokolliert.
 - **Hinweise:** feste, nachvollziehbare Regeln für beobachtete Engpässe. Die Vorschau nutzt dafür kein Sprachmodell, keine Cloud und keine kostenpflichtige API.
 
+## Was die Aktionen tatsächlich tun
+
+| Aktion | Tatsächliches Verhalten |
+| --- | --- |
+| Laufzeitstatus prüfen | Fragt den lokalen Dienst und seine Version ab; startet keine Messung. |
+| Live messen | Liest bei jedem Aufruf aktuelle, verfügbare Systemwerte. Beim Öffnen erfolgt ein erster Aufruf; es gibt keinen Dauerscan. |
+| Messungen vergleichen | Vergleicht CPU, verfügbaren RAM und freien Platz der letzten zwei Live-Stichproben im aktuellen Browser-Tab. Die Werte werden nicht dauerhaft gespeichert. |
+| Messhinweise lesen | Wendet feste Schwellenwerte auf die aktuelle Stichprobe an und schlägt ausschließlich manuelle nächste Schritte vor. |
+
+Eine Demo- oder Ersatzdatenquelle ist nicht enthalten. Wenn eine Messquelle nicht verfügbar ist, wird sie als nicht verfügbar angezeigt; sie wird nicht durch Beispielwerte ersetzt.
+
 Die Vorschau liefert keine GPU-Telemetrie für AMD oder Intel, keine Rangliste nach Prozess-CPU-Last und kein automatisches Tuning. Sie beendet keine Prozesse und ändert weder Treiber noch Takt-, Spannungs- oder Sicherheitseinstellungen. Ein Unterschied zwischen zwei Stichproben allein belegt keine Leistungssteigerung.
 
 ## Lokal und nachvollziehbar
