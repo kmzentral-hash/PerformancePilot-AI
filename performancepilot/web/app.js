@@ -246,7 +246,13 @@ async function measureLive() {
   measurementStatus('Die lokale Messung läuft …','loading')
   try {
     const result=await localJson('/api/diagnostics',{measure:true,deadline:10000,limit:48000})
-    publish(cleanSnapshot(result,'live'))
+    const snapshot=cleanSnapshot(result,'live')
+    if (snapshot.time===null) throw new Error('Messzeitpunkt fehlt.')
+    if (snapshots.live.some(previous=>previous.time===snapshot.time)) {
+      measurementStatus('Dieselbe Stichprobe wurde erneut geliefert. Warte kurz, bevor du neu misst.','ready')
+      return
+    }
+    publish(snapshot)
     measurementStatus(snapshots.live.length===2 ? 'Live-Messung geladen. Zwei Live-Stichproben lassen sich jetzt vergleichen.'
       : 'Live-Messung geladen. Starte eine weitere Live-Messung, um Werte zu vergleichen.','ready')
   } catch {

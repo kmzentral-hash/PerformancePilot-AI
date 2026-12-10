@@ -6,7 +6,7 @@
 
 1. ZIP vollständig in einen **lokalen** Ordner entpacken. Eine vorhandene Installation von **Python 3.12 oder neuer** muss über `python.exe` oder `py.exe` erreichbar sein. Die Vorschau braucht nur die Python-Standardbibliothek.
 2. **`start.bat`** doppelklicken. Nach erfolgreicher lokaler Startprüfung öffnet sich der Browser. Falls nicht, die im Fenster angezeigte Adresse öffnen. Standard ist `http://127.0.0.1:18430/`; bei einem belegten Port nimmt die App einen freien lokalen Ausweichport.
-3. **Live messen**, um aktuelle Werte zu sehen. Für eine Vorführung ohne echte Systemdaten stattdessen **Demo** wählen: Die Beispielwerte sind ausdrücklich fiktiv. Zwei Stichproben derselben Quelle lassen sich im selben Tab vergleichen.
+3. **Live messen**, um aktuelle Werte zu sehen. Für eine Vorführung ohne echte Systemdaten stattdessen **Demo** wählen: Die Beispielwerte sind ausdrücklich fiktiv. Zwei unterschiedliche Stichproben derselben Quelle lassen sich im selben Tab vergleichen. Bei sehr schnellen Wiederholungen kann der Dienst dieselbe Stichprobe erneut liefern; warte dann kurz und miss noch einmal.
 4. Zum Beenden im Starter-Fenster **Strg+C** drücken. Das Schließen des Browser-Tabs stoppt den lokalen Dienst nicht.
 
 | Befehl | Wirkung |
