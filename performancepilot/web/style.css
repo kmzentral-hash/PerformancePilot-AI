@@ -1,4 +1,4 @@
-/* Copyright (c) 2026 STUDIO M360
+/* Copyright (c) 2026 MausOrbit
    SPDX-License-Identifier: MIT */
 :root{color-scheme:light;--surface:#f6f3eb;--paper:#fffdf7;--ink:#221f19;--muted:#595246;--deep:#26231e;--line:#ded5c4;--gold:#ffce55;--ochre:#76501a;--light:#fff7e6;font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--surface)}
 *,*::before,*::after{box-sizing:border-box}
