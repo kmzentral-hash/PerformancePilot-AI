@@ -30,8 +30,8 @@
       <div>
         <p class="eyebrow"><span aria-hidden="true"></span> Lokal · Windows · Release-Vorschau</p>
         <h1 id="pp-heading">Leistung verstehen. <em>Nichts blind ändern.</em></h1>
-        <p class="intro">Sieh auf einen Blick, was dein Rechner gerade meldet. Starte eine lokale Messung oder probiere das Dashboard mit fiktiven Daten aus.</p>
-        <p class="scope">Nur auf Knopfdruck <span aria-hidden="true">·</span> Keine Systemänderungen</p>
+        <p class="intro">Sieh auf einen Blick, was dein Rechner gerade meldet. Beim Öffnen startet eine einmalige Live-Messung. Danach kannst du bei Bedarf erneut messen.</p>
+        <p class="scope">Einmalig beim Öffnen, danach auf Knopfdruck <span aria-hidden="true">·</span> Keine Systemänderungen</p>
       </div>
       <section id="pp-runtime" class="runtime" aria-labelledby="pp-runtime-heading">
         <p class="runtime-kicker">01 / Verbindung</p>
@@ -46,7 +46,7 @@
           Status erneut prüfen
         </button>
         <p id="pp-health-detail" role="status" aria-live="polite"></p>
-        <noscript><p class="noscript">Ohne JavaScript sind Status, Messung und Demo nicht verfügbar.</p></noscript>
+        <noscript><p class="noscript">Ohne JavaScript sind Status und Messung nicht verfügbar.</p></noscript>
       </section>
     </section>
 
@@ -54,11 +54,10 @@
       <div class="section-head">
         <p class="eyebrow">02 / Systemdiagnose</p>
         <h2 id="pp-diagnostics-heading">Eine Momentaufnahme deines Systems</h2>
-        <p>CPU, Arbeitsspeicher, freier Speicherplatz sowie NVIDIA-Daten, sofern verfügbar. Die Messung läuft auf diesem Rechner. Die Demo enthält keine Daten von deinem PC.</p>
+        <p>CPU, Arbeitsspeicher, freier Speicherplatz sowie NVIDIA-Daten, sofern verfügbar. Die Messung läuft auf diesem Rechner und ändert keine Systemeinstellungen.</p>
       </div>
       <div class="measure-actions">
-        <button id="pp-measure-live" class="action action-primary" type="button" aria-controls="pp-result" disabled>Live messen</button>
-        <button id="pp-demo-load" class="action action-secondary" type="button" aria-controls="pp-result" disabled>Fiktive Demo öffnen</button>
+        <button id="pp-measure-live" class="action action-primary" type="button" aria-controls="pp-result" disabled>Erneut live messen</button>
         <button id="pp-compare" class="action action-secondary" type="button" aria-expanded="false" aria-controls="pp-comparison" disabled>Messungen vergleichen</button>
       </div>
       <p id="pp-measure-status" class="measure-status" role="status" aria-live="polite">Noch keine Messung geladen.</p>
@@ -120,6 +119,12 @@
         </div>
 
         <div class="detail-grid">
+          <section class="detail-panel" aria-labelledby="pp-process-heading">
+            <h3 id="pp-process-heading">Prozesse nach RAM-Arbeitssatz</h3>
+            <p>Bis zu acht sichtbare Prozesse, nach ihrem Arbeitssatz sortiert. Gemeinsam genutzter Speicher kann mehrfach zählen. Die Liste ist keine Empfehlung, einen Prozess zu beenden.</p>
+            <p id="pp-process-state" class="empty-note"></p>
+            <dl id="pp-process-list" class="metrics"></dl>
+          </section>
           <section class="detail-panel" aria-labelledby="pp-gpu-heading">
             <h3 id="pp-gpu-heading">Grafikmessung</h3>
             <p>Nur gemeldete NVIDIA-GPUs. AMD und Intel werden hier nicht erfasst.</p>
@@ -135,7 +140,7 @@
       </div>
 
       <section id="pp-comparison" class="comparison" aria-labelledby="pp-comparison-heading" hidden>
-        <p class="eyebrow">Vergleich gleicher Quellen</p>
+        <p class="eyebrow">Vergleich echter Messungen</p>
         <h3 id="pp-comparison-heading">Zwei Momentaufnahmen, ein Unterschied</h3>
         <p id="pp-comparison-meta"></p>
         <dl class="metrics">

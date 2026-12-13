@@ -81,7 +81,6 @@ h1 em{display:block;font-style:normal;color:var(--ochre)}
 .snapshot-head p:last-child:not(.eyebrow){font-size:.87rem;color:var(--muted)}
 .source-tag{font-size:.83rem;font-weight:720;border:1px solid #bca568;border-radius:1rem;padding:.15rem .55rem;display:inline-block;margin:.35rem 0 0}
 .source-tag[data-source=live]{background:#e8f4e3;border-color:#a1b89b;color:#294a2e}
-.source-tag[data-source=demo]{background:#ece8f8;border-color:#b2a1cf;color:#473459}
 .metric-hint{background:#f3ecdc;color:#5a4930;border:1px solid #e1d4b8;border-radius:1rem;padding:.16rem .43rem;font-size:.7rem;font-weight:740}
 .metrics{margin:.5rem 0}
 .metrics div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem;padding:.45rem 0;border-top:1px solid var(--line);align-items:baseline}

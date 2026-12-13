@@ -24,13 +24,25 @@ Die Vorschau richtet sich an Windows 11. Sie benötigt keine Administratorrechte
 - **Projektlaufwerk:** freie und gesamte Kapazität des Laufwerks, auf dem die App liegt. Das misst keine Datenträgeraktivität.
 - **NVIDIA:** soweit ein vorhandenes `nvidia-smi` die Werte liefert, GPU-Auslastung, VRAM, Temperatur und Treiberversion pro erfasstem Gerät. Fehlende Werte bleiben als nicht verfügbar gekennzeichnet.
 - **CUDA:** Treiber-Kompatibilität aus `nvidia-smi` und getrennt davon, ob `nvcc` im lokalen Suchpfad erkannt wurde. Das Tool prüft weder eine vollständige Toolkit-Installation noch die CUDA-Nutzung durch eine konkrete App.
+- **Prozesse:** bis zu acht von Windows gemeldete Prozesse nach ihrem RAM-Arbeitssatz, also den momentan im physischen Speicher liegenden Seiten. Gemeinsam genutzte Seiten können mehrfach enthalten sein. Namen und Werte erscheinen nur im lokalen Dashboard; es werden keine Pfade, Prozess-IDs oder Benutzerkonten in die Messung übernommen, angezeigt oder protokolliert.
 - **Hinweise:** feste, nachvollziehbare Regeln für beobachtete Engpässe. Die Vorschau nutzt dafür kein Sprachmodell, keine Cloud und keine kostenpflichtige API.
 
-Die Vorschau liefert keine GPU-Telemetrie für AMD oder Intel, keine Prozess-Rangliste und kein automatisches Tuning. Sie beendet keine Prozesse und ändert weder Treiber noch Takt-, Spannungs- oder Sicherheitseinstellungen. Ein Unterschied zwischen zwei Stichproben allein belegt keine Leistungssteigerung.
+## Was die Aktionen tatsächlich tun
+
+| Aktion | Tatsächliches Verhalten |
+| --- | --- |
+| Laufzeitstatus prüfen | Fragt den lokalen Dienst und seine Version ab; startet keine Messung. |
+| Live messen | Liest bei jedem Aufruf aktuelle, verfügbare Systemwerte. Beim Öffnen erfolgt ein erster Aufruf; es gibt keinen Dauerscan. |
+| Messungen vergleichen | Vergleicht CPU, verfügbaren RAM und freien Platz der letzten zwei Live-Stichproben im aktuellen Browser-Tab. Die Werte werden nicht dauerhaft gespeichert. |
+| Messhinweise lesen | Wendet feste Schwellenwerte auf die aktuelle Stichprobe an und schlägt ausschließlich manuelle nächste Schritte vor. |
+
+Eine Demo- oder Ersatzdatenquelle ist nicht enthalten. Wenn eine Messquelle nicht verfügbar ist, wird sie als nicht verfügbar angezeigt; sie wird nicht durch Beispielwerte ersetzt.
+
+Die Vorschau liefert keine GPU-Telemetrie für AMD oder Intel, keine Rangliste nach Prozess-CPU-Last und kein automatisches Tuning. Sie beendet keine Prozesse und ändert weder Treiber noch Takt-, Spannungs- oder Sicherheitseinstellungen. Ein Unterschied zwischen zwei Stichproben allein belegt keine Leistungssteigerung.
 
 ## Lokal und nachvollziehbar
 
-Der Dienst lauscht nur auf `127.0.0.1`. Live-Messungen werden auf Anforderung durchgeführt, nicht als Dauerscan. Im lokalen App-Profil unter `%LOCALAPPDATA%\STUDIO-M360\PerformancePilot-AI\` liegen das Startprotokoll und das Kurzprofil der zuletzt erfolgreich gestarteten Version. Das Startprofil ist keine aktuelle Dashboard-Messung. Es werden keine Messwerte an einen externen Dienst übertragen.
+Der Dienst lauscht nur auf `127.0.0.1`. Eine Live-Messung startet beim Öffnen, weitere Messungen nur auf Knopfdruck, nicht als Dauerscan. Es gibt keine fiktiven Werte als Ersatz für nicht verfügbare Messquellen. Im lokalen App-Profil unter `%LOCALAPPDATA%\STUDIO-M360\PerformancePilot-AI\` liegen das Startprotokoll und das Kurzprofil der zuletzt erfolgreich gestarteten Version. Das Startprofil ist keine aktuelle Dashboard-Messung. Es werden keine Messwerte an einen externen Dienst übertragen.
 
 Für Entwicklung und Abnahme: `python -B -m unittest discover -s tests -v` im Projektordner. Die Tests liegen im Quellcode, nicht im gebrauchsfertigen ZIP.
 
