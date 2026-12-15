@@ -46,4 +46,4 @@ Der Dienst lauscht nur auf `127.0.0.1`. Eine Live-Messung startet beim Öffnen, 
 
 Für Entwicklung und Abnahme: `python -B -m unittest discover -s tests -v` im Projektordner. Die Tests liegen im Quellcode, nicht im gebrauchsfertigen ZIP.
 
-[Versionshinweise](RELEASE-NOTES.md) · [Roadmap](ROADMAP.md) · [MIT-Lizenz](LICENSE) · [MausOrbit](https://mausorbit.de)
+[Versionshinweise](RELEASE-NOTES.md) · [Roadmap](ROADMAP.md) · [MIT-Lizenz](LICENSE) · [MausOrbit](https://mausorbitde.netlify.app/)
